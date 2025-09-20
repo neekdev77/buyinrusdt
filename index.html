@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Buy USDT with INR</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+    color: #ffffff;
+    font-family: 'Orbitron', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+  }
+  
+  /* Animated Background */
+  .bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+  }
+  
+  .floating-shapes {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(45deg, #00d4ff, #0099cc);
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .floating-shapes:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+  .floating-shapes:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; }
+  .floating-shapes:nth-child(3) { top: 80%; left: 20%; animation-delay: 4s; }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+  }
+  
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  
+  .main-title {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, #00d4ff, #0099cc, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+    margin-bottom: 10px;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from { filter: drop-shadow(0 0 20px #00d4ff); }
+    to { filter: drop-shadow(0 0 30px #0099cc); }
+  }
+  
+  .subtitle {
+    font-size: 1.2rem;
+    color: #a0a0a0;
+    margin-bottom: 20px;
+  }
+  
+  /* Cards */
+  .card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px rgba(0, 212, 255, 0.2);
+  }
+  
+  /* Exchange Rate Display */
+  .rate-display {
+    text-align: center;
+    background: linear-gradient(45deg, #00d4ff, #0099cc);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+  
+  /* Form Styles */
+  .form-group {
+    margin-bottom: 25px;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #00d4ff;
+    font-size: 1.1rem;
+  }
+  
+  input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    border-radius: 10px;
+    color: white;
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  input:focus, select:focus {
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+  
+  input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+  
+  /* Calculator Display */
+  .calculator {
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid #00d4ff;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+  }
+  
+  .calc-total {
+    border-top: 2px solid #00d4ff;
+    padding-top: 15px;
+    margin-top: 15px;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #00d4ff;
+  }
+  
+  /* Button */
+  .buy-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(45deg, #00d4ff, #0099cc);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  
+  .buy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4);
+  }
+  
+  .buy-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  /* Payment Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid #00d4ff;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+  }
+  
+  .modal h2 {
+    color: #00d4ff;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+  }
+  
+  .qr-container {
+    margin: 30px 0;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    display: inline-block;
+  }
+  
+  .qr-code {
+    width: 200px;
+    height: 200px;
+    border-radius: 10px;
+  }
+  
+  .payment-details {
+    background: rgba(0, 212, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    text-align: left;
+  }
+  
+  .payment-details h3 {
+    color: #00d4ff;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .copy-btn {
+    background: #00d4ff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-left: 10px;
+  }
+  
+  .close-btn {
+    background: #ff4757;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    margin-top: 20px;
+  }
+  
+  /* Recent Transactions */
+  .transaction-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .tx-info {
+    flex: 1;
+  }
+  
+  .tx-id {
+    font-family: monospace;
+    color: #00d4ff;
+    font-size: 0.9rem;
+  }
+  
+  .tx-amount {
+    font-weight: 700;
+    color: #ffffff;
+    margin: 5px 0;
+  }
+  
+  .tx-status {
+    background: #2ed573;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  
+  .tx-time {
+    color: #a0a0a0;
+    font-size: 0.8rem;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .main-title {
+      font-size: 2rem;
+    }
+    
+    .container {
+      padding: 15px;
+    }
+    
+    .card {
+      padding: 20px;
+    }
+    
+    .modal-content {
+      padding: 20px;
+      margin: 20px;
+    }
+    
+    .qr-code {
+      width: 150px;
+      height: 150px;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="floating-shapes"></div>
+    <div class="floating-shapes"></div>
+    <div class="floating-shapes"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="main-title">Buy USDT with INR</h1>
+      <p class="subtitle">Instant USDT Purchase with UPI Payment</p>
+    </div>
+
+    <!-- Exchange Rate -->
+    <div class="rate-display">
+      1 USDT = ₹84.50 INR
+    </div>
+
+    <!-- Main Purchase Form -->
+    <div class="card">
+      <h2 style="color: #00d4ff; margin-bottom: 25px; text-align: center;">Purchase USDT</h2>
+      
+      <form id="purchaseForm">
+        <div class="form-group">
+          <label for="usdtAddress">USDT TRC20 Wallet Address</label>
+          <input 
+            type="text" 
+            id="usdtAddress" 
+            placeholder="Enter your TRC20 USDT wallet address" 
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="usdtAmount">USDT Amount</label>
+          <input 
+            type="number" 
+            id="usdtAmount" 
+            placeholder="Minimum 10,000 USDT" 
+            min="10000" 
+            step="1" 
+            required
+          />
+        </div>
+
+        <div class="calculator" id="calculator" style="display: none;">
+          <h3 style="color: #00d4ff; margin-bottom: 15px;">Order Summary</h3>
+          <div class="calc-row">
+            <span>USDT Amount:</span>
+            <span id="calcUSDT">0</span>
+          </div>
+          <div class="calc-row">
+            <span>Rate (1 USDT):</span>
+            <span>₹84.50</span>
+          </div>
+          <div class="calc-row">
+            <span>Subtotal:</span>
+            <span id="calcSubtotal">₹0</span>
+          </div>
+          <div class="calc-row">
+            <span>Processing Fee (2%):</span>
+            <span id="calcFee">₹0</span>
+          </div>
+          <div class="calc-row calc-total">
+            <span>Total Amount:</span>
+            <span id="calcTotal">₹0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="buy-btn" id="buyBtn" disabled>
+          Buy USDT
+        </button>
+      </form>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="card">
+      <h2 style="color: #00d4ff; margin-bottom: 25px; text-align: center;">Recent Transactions</h2>
+      <div id="transactionList">
+        <!-- Transactions will be populated here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal" id="paymentModal">
+    <div class="modal-content">
+      <h2>Complete Your Payment</h2>
+      
+      <div class="qr-container">
+        <img src="qr-code.jpg" alt="UPI QR Code" class="qr-code" id="qrCode" />
+      </div>
+
+      <div class="payment-details">
+        <h3>Payment Details</h3>
+        <div class="detail-row">
+          <span>UPI ID:</span>
+          <span>
+            nivarani2023-3@okhdfcbank
+            <button class="copy-btn" onclick="copyUPI()">Copy</button>
+          </span>
+        </div>
+        <div class="detail-row">
+          <span>Amount:</span>
+          <span id="paymentAmount">₹0</span>
+        </div>
+        <div class="detail-row">
+          <span>USDT Amount:</span>
+          <span id="paymentUSDT">0 USDT</span>
+        </div>
+        <div class="detail-row">
+          <span>Wallet Address:</span>
+          <span id="paymentAddress" style="font-size: 0.8rem; word-break: break-all;"></span>
+        </div>
+      </div>
+
+      <div style="background: rgba(255, 193, 7, 0.2); padding: 15px; border-radius: 10px; margin: 20px 0; border: 1px solid #ffc107;">
+        <p style="color: #ffc107; margin: 0; font-size: 0.9rem;">
+          ⚠️ Please pay the exact amount shown above. USDT will be transferred to your wallet within 5-10 minutes after payment confirmation.
+        </p>
+      </div>
+
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+<script>
+  const USDT_RATE = 84.50;
+  const MIN_AMOUNT = 10000;
+  const PROCESSING_FEE_PERCENT = 2;
+  const UPI_ID = "nivarani2023-3@okhdfcbank";
+
+  // Elements
+  const usdtAmountInput = document.getElementById('usdtAmount');
+  const usdtAddressInput = document.getElementById('usdtAddress');
+  const calculator = document.getElementById('calculator');
+  const buyBtn = document.getElementById('buyBtn');
+  const paymentModal = document.getElementById('paymentModal');
+  const purchaseForm = document.getElementById('purchaseForm');
+
+  // Input validation and calculation
+  function validateInputs() {
+    const amount = parseFloat(usdtAmountInput.value);
+    const address = usdtAddressInput.value.trim();
+    
+    const isValidAmount = amount >= MIN_AMOUNT;
+    const isValidAddress = validateTRC20Address(address);
+    
+    buyBtn.disabled = !(isValidAmount && isValidAddress);
+    
+    if (amount >= MIN_AMOUNT) {
+      updateCalculator(amount);
+      calculator.style.display = 'block';
+    } else {
+      calculator.style.display = 'none';
+    }
+  }
+
+  function validateTRC20Address(address) {
+    return /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(address);
+  }
+
+  function updateCalculator(usdtAmount) {
+    const subtotal = usdtAmount * USDT_RATE;
+    const fee = subtotal * (PROCESSING_FEE_PERCENT / 100);
+    const total = subtotal + fee;
+
+    document.getElementById('calcUSDT').textContent = usdtAmount.toLocaleString() + ' USDT';
+    document.getElementById('calcSubtotal').textContent = '₹' + subtotal.toLocaleString();
+    document.getElementById('calcFee').textContent = '₹' + fee.toLocaleString();
+    document.getElementById('calcTotal').textContent = '₹' + total.toLocaleString();
+  }
+
+  // Event listeners
+  usdtAmountInput.addEventListener('input', validateInputs);
+  usdtAddressInput.addEventListener('input', validateInputs);
+
+  // Form submission
+  purchaseForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const usdtAmount = parseFloat(usdtAmountInput.value);
+    const walletAddress = usdtAddressInput.value.trim();
+    const subtotal = usdtAmount * USDT_RATE;
+    const fee = subtotal * (PROCESSING_FEE_PERCENT / 100);
+    const totalAmount = subtotal + fee;
+
+    // Update payment modal
+    document.getElementById('paymentAmount').textContent = '₹' + totalAmount.toLocaleString();
+    document.getElementById('paymentUSDT').textContent = usdtAmount.toLocaleString() + ' USDT';
+    document.getElementById('paymentAddress').textContent = walletAddress;
+
+    // Show payment modal
+    paymentModal.style.display = 'block';
+    
+    // Add transaction to list
+    addTransaction({
+      id: generateTxId(),
+      usdtAmount: usdtAmount,
+      inrAmount: totalAmount,
+      walletAddress: walletAddress,
+      status: 'pending'
+    });
+  });
+
+  // Utility functions
+  function copyUPI() {
+    navigator.clipboard.writeText(UPI_ID).then(() => {
+      alert('UPI ID copied to clipboard!');
+    });
+  }
+
+  function closeModal() {
+    paymentModal.style.display = 'none';
+  }
+
+  function generateTxId() {
+    return 'TX' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substring(2, 5).toUpperCase();
+  }
+
+  function addTransaction(tx) {
+    const txList = document.getElementById('transactionList');
+    const txElement = document.createElement('div');
+    txElement.className = 'transaction-item';
+    
+    const statusClass = tx.status === 'completed' ? '#2ed573' : '#ffa502';
+    
+    txElement.innerHTML = `
+      <div class="tx-info">
+        <div class="tx-id">${tx.id}</div>
+        <div class="tx-amount">${tx.usdtAmount.toLocaleString()} USDT</div>
+        <div class="tx-time">${new Date().toLocaleString()}</div>
+      </div>
+      <div>
+        <div class="tx-status" style="background: ${statusClass}">
+          ${tx.status.toUpperCase()}
+        </div>
+        <div style="text-align: center; margin-top: 5px; font-size: 0.9rem;">
+          ₹${tx.inrAmount.toLocaleString()}
+        </div>
+      </div>
+    `;
+    
+    txList.insertBefore(txElement, txList.firstChild);
+  }
+
+  // Generate sample transactions
+  function generateSampleTransactions() {
+    const sampleTx = [
+      { id: 'TXA1B2C3D4', usdtAmount: 25000, inrAmount: 2162500, status: 'completed' },
+      { id: 'TXE5F6G7H8', usdtAmount: 15000, inrAmount: 1297500, status: 'completed' },
+      { id: 'TXI9J0K1L2', usdtAmount: 50000, inrAmount: 4322500, status: 'completed' },
+      { id: 'TXM3N4O5P6', usdtAmount: 12000, inrAmount: 1038600, status: 'pending' }
+    ];
+    
+    sampleTx.forEach((tx, index) => {
+      setTimeout(() => addTransaction(tx), index * 100);
+    });
+  }
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', function() {
+    generateSampleTransactions();
+  });
+
+  // Close modal when clicking outside
+  window.addEventListener('click', function(event) {
+    if (event.target === paymentModal) {
+      closeModal();
+    }
+  });
+</script>
+</body>
+</html>
